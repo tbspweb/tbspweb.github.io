@@ -49,8 +49,9 @@ take the website down.
 3. [Add a photo to a post](#3-add-a-photo-to-a-post)
 4. [Check that your post went live](#4-check-that-your-post-went-live)
 5. [Edit or delete a post](#5-edit-or-delete-a-post)
-6. [Troubleshooting](#6-troubleshooting)
-7. [For maintainers](#7-for-maintainers)
+6. [Make a short tbsp.org link](#6-make-a-short-tbsporg-link)
+7. [Troubleshooting](#7-troubleshooting)
+8. [For maintainers](#8-for-maintainers)
 
 ---
 
@@ -247,7 +248,7 @@ a photo where they can be clearly identified.
    - A yellow circle means it is still publishing. Wait a minute.
    - A green check mark means it is live. Visit the website. If you still see
      the old page, refresh it.
-   - A red X means something went wrong. See [Troubleshooting](#6-troubleshooting).
+   - A red X means something went wrong. See [Troubleshooting](#7-troubleshooting).
      The previous version of the website stays up, so nothing is broken for
      visitors.
 
@@ -275,7 +276,69 @@ highest. To add an About page, give it the next unused number.
 
 ---
 
-## 6. Troubleshooting
+## 6. Make a short tbsp.org link
+
+You can give any web page a short address on tbsp.org, such as
+`tbsp.org/beaconchecker`, that sends visitors straight on to the real page.
+This is handy for a Google Form, a sign-up sheet, or any long address you
+want to put on a poster or say out loud. `tbsp.org/avy` is an existing
+example: it sends visitors to the Sierra Avalanche Center forecast.
+
+Each short link is a folder inside `static`, holding one file called
+`index.html`. The folder's name is the short address.
+
+1. On this repository's main page, click the **`static`** folder.
+2. Click **Add file** (top right), then **Create new file**.
+3. In the **Name your file** box, type the short name you want, then a
+   slash, then `index.html`. For example:
+
+   ```
+   beaconchecker/index.html
+   ```
+
+   When you type the slash, GitHub turns `beaconchecker` into a new folder.
+   Use lowercase letters, numbers and dashes only. Check that the box above
+   it now reads `static / beaconchecker /` before going on.
+
+4. Copy everything in the grey box below and paste it into the large editing
+   area:
+
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+   <meta charset="utf-8">
+   <title>Redirecting</title>
+   <meta http-equiv="refresh" content="0; url=PASTE-ADDRESS-HERE">
+   <link rel="canonical" href="PASTE-ADDRESS-HERE">
+   </head>
+   <body>
+   <p>Redirecting to <a href="PASTE-ADDRESS-HERE">PASTE-ADDRESS-HERE</a>.</p>
+   </body>
+   </html>
+   ```
+
+5. Replace **every** `PASTE-ADDRESS-HERE` (there are four) with the full
+   address of the page you're linking to, starting with `https://`. For a
+   Google Form, open the form, click **Send**, click the link icon, and copy
+   the address it shows. Keep the quotation marks around the address.
+6. Click **Commit changes...** and commit to `main`, as for a post.
+
+About two minutes later, `tbsp.org/beaconchecker` sends visitors to your
+page. Try it in your browser to make sure it lands in the right place.
+
+- **To change where a short link goes,** open
+  `static/beaconchecker/index.html`, click the pencil icon, change all four
+  addresses, and commit.
+- **To remove a short link,** delete its `index.html` file. GitHub removes
+  the empty folder for you.
+
+Short names can't clash with the website's own pages, so don't use `post`,
+`about`, `images`, `tags` or `categories`.
+
+---
+
+## 7. Troubleshooting
 
 | Problem | Likely cause and fix |
 |---|---|
@@ -289,7 +352,7 @@ If you're stuck, email the webmaster with a link to your file.
 
 ---
 
-## 7. For maintainers
+## 8. For maintainers
 
 The site is built with [Hugo](https://gohugo.io/) and the
 [Ananke](https://github.com/theNewDynamic/gohugo-theme-ananke) theme, which is
@@ -306,6 +369,7 @@ layouts/index.html     Home page layout
 layouts/post/list.html "All posts" page layout
 layouts/partials/      Footer override
 static/images/         Images, served at /images/...
+static/<name>/         Short links: index.html redirects /<name>/ elsewhere
 docs/images/           Screenshots used in this README (not published)
 hugo.toml              Site title, menu, and settings
 ```
